@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم الشاوي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ 
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">
+        <span class="logo-icon">
+          <i data-lucide="flame"></i>
+        </span>
+        <span>الشاوي<span class="dot">.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#menu" class="open-menu">قائمة الطعام</a>
+        <a href="#reservation" class="open-reservation">حجز طاولة</a>
+        <a href="#contact" class="open-contact">تواصل معنا</a>
+      </nav>
+
+      <button type="button" class="cart-btn" onclick="toggleCart()">
+        <i data-lucide="shopping-bag"></i>
+        <span>السلة</span>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-badge">مشاوي على الفحم يومياً</span>
+        <h1>مرحباً بكم في <span>مطعم الشاوي</span> — سرّ النكهة الأصيلة</h1>
+        <p>
+          أطباق مشوية بعناية، خدمة سريعة وتوصيل سريع يوصلك سخون حتى لباب الدار أو الطاولة.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-primary open-menu">تصفح القائمة</a>
+          <a href="#reservation" class="btn-secondary open-reservation">احجز طاولة</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="dish-highlight">
+          <span class="tag">الأكثر طلباً</span>
+          <h3>زفيطي الشاوي الحار</h3>
+          <p>زفيطي حااار مع رخسيس سخون و الفلفل المشوي و الطماطم مع زيت زيتون</p>
+          <div class="dish-price">1000 د.ج</div>
+          <small class="delivery-note">من خارج الولاية: 800 د.ج للطبق</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="menu-modal" class="modal-overlay">
+    <div class="modal-box menu-modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="hero-badge">قائمة المطعم</span>
+          <h2>الأطباق و<span>المشروبات</span></h2>
+        </div>
+        <button type="button" class="close-modal" id="close-menu">&times;</button>
+      </div>
+
+      <div class="menu-modal-controls">
+        <div class="customer-type-box">
+          <label class="type-option">
+            <input type="radio" name="customerType" value="local" checked onchange="updateCustomerType()">
+            <span>من داخل الولاية</span>
+          </label>
+          <label class="type-option">
+            <input type="radio" name="customerType" value="outside" onchange="updateCustomerType()">
+            <span>من خارج الولاية (زفيطي بـ 800 د.ج)</span>
+          </label>
+        </div>
+
+        <div class="menu-tabs">
+          <button type="button" class="tab-btn active" onclick="filterMenu('all', this)">الكل</button>
+          <button type="button" class="tab-btn" onclick="filterMenu('food', this)">الأكل</button>
+          <button type="button" class="tab-btn" onclick="filterMenu('drinks', this)">المشروبات</button>
+        </div>
+      </div>
+
+      <div class="menu-category" data-category="food">
+        <h3 class="category-title">الأكل</h3>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>شواء</h3>
+              <p>مشاوي على الجمر بتتبيلة الشاوي والخبز الساخن.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 30 حبة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">40 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-choua" class="card-qty-input" min="1" max="30" value="1" aria-label="كمية شواء">
+                <button type="button" class="btn-add" onclick="addFromCard('شواء', 40, 'qty-choua', 30)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>شواء رويال</h3>
+              <p>تشكيلة مشاوي فاخرة ومحضّرة بعناية.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 20 حبة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">60 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-royal" class="card-qty-input" min="1" max="20" value="1" aria-label="كمية شواء رويال">
+                <button type="button" class="btn-add" onclick="addFromCard('شواء رويال', 60, 'qty-royal', 20)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>كبدة</h3>
+              <p>كبدة محضّرة ساخنة على الطلب بنكهة مميزة.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 20 حبة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">60 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-kebda" class="card-qty-input" min="1" max="20" value="1" aria-label="كمية كبدة">
+                <button type="button" class="btn-add" onclick="addFromCard('كبدة', 60, 'qty-kebda', 20)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>لحم</h3>
+              <p>قطع لحم طرية محضّرة على الطريقة التقليدية.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 20 حبة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">70 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-meat" class="card-qty-input" min="1" max="20" value="1" aria-label="كمية لحم">
+                <button type="button" class="btn-add" onclick="addFromCard('لحم', 70, 'qty-meat', 20)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>شخشوخة</h3>
+              <p>شخشوخة تقليدية بمرق أحمر غني وحمص ولمسة شاوية.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 10 أطباق</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">1500 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-chakhchoukha" class="card-qty-input" min="1" max="10" value="1" aria-label="كمية شخشوخة">
+                <button type="button" class="btn-add" onclick="addFromCard('شخشوخة', 1500, 'qty-chakhchoukha', 10)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>زفيطي</h3>
+              <p>زفيطي حار مع رخسيس سخون، فلفل مشوي، طماطم، وزيت زيتون.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 10 أطباق</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price" id="price-zfiti">1000 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-zfiti" class="card-qty-input" min="1" max="10" value="1" aria-label="كمية زفيطي">
+                <button type="button" class="btn-add" onclick="addZfitiToCart('qty-zfiti', 10)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>بربوشة</h3>
+              <p>بربوشة تقليدية أصيلة محضّرة بعناية.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 10 أطباق</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">1200 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-berbousha" class="card-qty-input" min="1" max="10" value="1" aria-label="كمية بربوشة">
+                <button type="button" class="btn-add" onclick="addFromCard('بربوشة', 1200, 'qty-berbousha', 10)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>مرقاز</h3>
+              <p>مرقاز متبّل ومشوي يقدم ساخناً.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 20 حبة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">70 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-merguez" class="card-qty-input" min="1" max="20" value="1" aria-label="كمية مرقاز">
+                <button type="button" class="btn-add" onclick="addFromCard('مرقاز', 70, 'qty-merguez', 20)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>فيونداشي</h3>
+              <p>لحم مفروم متبّل ومشوي بعناية.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 20 حبة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">120 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-viande" class="card-qty-input" min="1" max="20" value="1" aria-label="كمية فيونداشي">
+                <button type="button" class="btn-add" onclick="addFromCard('فيونداشي', 120, 'qty-viande', 20)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="menu-category" data-category="drinks">
+        <h3 class="category-title">المشروبات</h3>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>بيبسي 1L</h3>
+              <p>مشروبات غازية — قارورة 1 لتر باردة.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 12 قارورة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">100 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-pepsi" class="card-qty-input" min="1" max="12" value="1" aria-label="كمية بيبسي 1L">
+                <button type="button" class="btn-add" onclick="addFromCard('بيبسي 1L', 100, 'qty-pepsi', 12)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>حمودة 1L</h3>
+              <p>مشروبات غازية — قارورة 1 لتر باردة.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 12 قارورة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">100 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-hamoud" class="card-qty-input" min="1" max="12" value="1" aria-label="كمية حمودة 1L">
+                <button type="button" class="btn-add" onclick="addFromCard('حمودة 1L', 100, 'qty-hamoud', 12)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>كوكاكولا 1L</h3>
+              <p>مشروبات غازية — قارورة 1 لتر باردة.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 12 قارورة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">100 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-cola" class="card-qty-input" min="1" max="12" value="1" aria-label="كمية كوكاكولا 1L">
+                <button type="button" class="btn-add" onclick="addFromCard('كوكاكولا 1L', 100, 'qty-cola', 12)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>فرحة 1L</h3>
+              <p>مشروبات غازية — قارورة 1 لتر باردة.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 12 قارورة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">100 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-farha" class="card-qty-input" min="1" max="12" value="1" aria-label="كمية فرحة 1L">
+                <button type="button" class="btn-add" onclick="addFromCard('فرحة 1L', 100, 'qty-farha', 12)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>إيفري 1L</h3>
+              <p>مشروبات غازية — قارورة 1 لتر باردة.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 12 قارورة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">100 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-ifri" class="card-qty-input" min="1" max="12" value="1" aria-label="كمية إيفري 1L">
+                <button type="button" class="btn-add" onclick="addFromCard('إيفري 1L', 100, 'qty-ifri', 12)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>رامي 1L</h3>
+              <p>عصائر — قارورة 1 لتر باردة.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 12 قارورة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">120 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-rami" class="card-qty-input" min="1" max="12" value="1" aria-label="كمية رامي 1L">
+                <button type="button" class="btn-add" onclick="addFromCard('رامي 1L', 120, 'qty-rami', 12)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>إيفروي 1L</h3>
+              <p>عصائر — قارورة 1 لتر باردة.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 12 قارورة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">100 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-ifroy" class="card-qty-input" min="1" max="12" value="1" aria-label="كمية إيفروي 1L">
+                <button type="button" class="btn-add" onclick="addFromCard('إيفروي 1L', 100, 'qty-ifroy', 12)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-body">
+              <h3>ماء</h3>
+              <p>قارورة ماء باردة.</p>
+              <small class="max-limit">الكمية المتاحة: حتى 20 قارورة</small>
+            </div>
+            <div class="menu-card-footer">
+              <span class="price">50 د.ج</span>
+              <div class="card-add-controls">
+                <input type="number" id="qty-water" class="card-qty-input" min="1" max="20" value="1" aria-label="كمية ماء">
+                <button type="button" class="btn-add" onclick="addFromCard('ماء', 50, 'qty-water', 20)">أضف للسلة</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="reservation-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="hero-badge">احجز مكانك</span>
+          <h2>حجز طاولة في <span>مطعم الشاوي</span></h2>
+        </div>
+        <button type="button" class="close-modal" id="close-reservation">&times;</button>
+      </div>
+
+      <form class="reservation-form" id="booking-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="guest-name">الاسم الكامل</label>
+            <input type="text" id="guest-name" placeholder="أدخل اسمك" required>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-phone">رقم الهاتف</label>
+            <input type="tel" id="guest-phone" placeholder="06XXXXXXXX" required>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-origin">الولاية</label>
+            <select id="guest-origin">
+              <option value="local">من داخل الولاية</option>
+              <option value="outside">من خارج الولاية (تخفيض 800 د.ج)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="guests-count">عدد الأشخاص</label>
+            <input type="number" id="guests-count" min="1" max="20" value="2" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="booking-date">التاريخ والوقت</label>
+            <input type="datetime-local" id="booking-date" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary submit-btn">تأكيد الحجز</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="cart-modal" class="modal-overlay">
+    <div class="modal-box cart-modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="hero-badge">طلبك الحالي</span>
+          <h2>سلة <span>المشتريات</span></h2>
+        </div>
+        <button type="button" class="close-modal" id="close-cart">&times;</button>
+      </div>
+
+      <div id="cart-items-container" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <div class="cart-total-row">
+          <span>المجموع الكلي:</span>
+          <strong id="cart-total">0 د.ج</strong>
+        </div>
+
+        <div class="cart-actions">
+          <button type="button" class="btn-secondary" onclick="clearCart()">تفريغ السلة</button>
+          <button type="button" class="btn-primary submit-btn" onclick="checkoutCart()">تأكيد الطلب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="contact-modal" class="modal-overlay">
+    <div class="modal-box contact-modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="hero-badge">تواصل معنا</span>
+          <h2>معلومات <span>مطعم الشاوي</span></h2>
+        </div>
+        <button type="button" class="close-modal" id="close-contact">&times;</button>
+      </div>
+
+      <div class="contact-details">
+        <div class="contact-item">
+          <span>رقم الهاتف:</span>
+          <strong dir="ltr">0555400383</strong>
+        </div>
+        <div class="contact-item">
+          <span>العنوان:</span>
+          <strong>وسط المدينة، الشارع الرئيسي</strong>
+        </div>
+        <div class="contact-item">
+          <span>أوقات العمل:</span>
+          <strong>يومياً من 11:00 صباحاً إلى 11:00 ليلاً</strong>
+        </div>
+      </div>
+
+      <div class="contact-actions">
+        <a href="tel:0555400383" class="btn-primary submit-btn">اتصال مباشر: 0555400383</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
